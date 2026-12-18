@@ -32,6 +32,7 @@ class MenuExample {
         edit.add(cut);
         edit.add(copy);
         edit.add(paste);
+        
         help.add(about);
 
         mb.add(file);
