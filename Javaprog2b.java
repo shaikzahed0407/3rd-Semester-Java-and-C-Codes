@@ -1,6 +1,6 @@
 //2b) Write a Java Program to Implement Shift Operators
 public class Javaprog2b
- {
+{
     public static void main(String[] args) 
     {
         int a = 8;

@@ -1,7 +1,6 @@
 //3(b) Write a Java program to iterate over Arrays using for-each loop to compute average of n natural numbers using Scanner class.
 
 import java.util.Scanner;
-
 public class Javaprog3b
 {
     public static void main(String[] args) 
