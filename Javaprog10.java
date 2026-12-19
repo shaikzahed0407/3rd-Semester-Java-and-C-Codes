@@ -2,7 +2,7 @@
 import javax.swing.*;
 import java.awt.*;
 
-class MenuExample {
+class Javaprog10 {
     public static void main(String[] args) {
 
         JFrame f = new JFrame("Menu Example");

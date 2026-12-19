@@ -1,0 +1,166 @@
+//9.Write a C program to implement an AVL Tree with insertion and display the tree using inorder traversal after balancing
+
+#include <stdio.h>
+#include <stdlib.h>
+
+// Structure of an AVL tree node
+struct Node {
+    int data;
+    struct Node *left;
+    struct Node *right;
+    int height;
+};
+
+// Return the height of a node
+int height(struct Node *node) {
+    if (node == NULL)
+        return 0;
+
+    return node->height;
+}
+
+// Find the maximum of two numbers
+int max(int a, int b) {
+    return (a > b) ? a : b;
+}
+
+// Create a new node
+struct Node* createNode(int data) {
+    struct Node *node =
+        (struct Node*)malloc(sizeof(struct Node));
+
+    if (node == NULL) {
+        printf("Memory allocation failed!\n");
+        exit(1);
+    }
+
+    node->data = data;
+    node->left = NULL;
+    node->right = NULL;
+    node->height = 1;
+
+    return node;
+}
+
+// Calculate the balance factor
+int getBalance(struct Node *node) {
+    if (node == NULL)
+        return 0;
+
+    return height(node->left) - height(node->right);
+}
+
+// Right rotation
+struct Node* rightRotate(struct Node *y) {
+    struct Node *x = y->left;
+    struct Node *T2 = x->right;
+
+    x->right = y;
+    y->left = T2;
+
+    y->height = 1 + max(height(y->left),
+                        height(y->right));
+
+    x->height = 1 + max(height(x->left),
+                        height(x->right));
+
+    return x;
+}
+
+// Left rotation
+struct Node* leftRotate(struct Node *x) {
+    struct Node *y = x->right;
+    struct Node *T2 = y->left;
+
+    y->left = x;
+    x->right = T2;
+
+    x->height = 1 + max(height(x->left),
+                        height(x->right));
+
+    y->height = 1 + max(height(y->left),
+                        height(y->right));
+
+    return y;
+}
+
+// Insert a node into the AVL tree
+struct Node* insert(struct Node *node, int data) {
+    // Normal BST insertion
+    if (node == NULL)
+        return createNode(data);
+
+    if (data < node->data)
+        node->left = insert(node->left, data);
+    else if (data > node->data)
+        node->right = insert(node->right, data);
+    else
+        return node;  // Ignore duplicate values
+
+    // Update height
+    node->height = 1 + max(height(node->left),
+                           height(node->right));
+
+    // Calculate balance factor
+    int balance = getBalance(node);
+
+    // LL Case
+    if (balance > 1 && data < node->left->data)
+        return rightRotate(node);
+
+    // RR Case
+    if (balance < -1 && data > node->right->data)
+        return leftRotate(node);
+
+    // LR Case
+    if (balance > 1 && data > node->left->data) {
+        node->left = leftRotate(node->left);
+        return rightRotate(node);
+    }
+
+    // RL Case
+    if (balance < -1 && data < node->right->data) {
+        node->right = rightRotate(node->right);
+        return leftRotate(node);
+    }
+
+    return node;
+}
+
+// Display the tree using inorder traversal
+void inorder(struct Node *root) {
+    if (root != NULL) {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+// Main function
+int main() {
+    struct Node *root = NULL;
+    int n, value, i;
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    if (n < 0) {
+        printf("Number of nodes cannot be negative.\n");
+        return 1;
+    }
+
+    for (i = 0; i < n; i++) {
+        printf("Enter value: ");
+        if (scanf("%d", &value) != 1)
+            return 1;
+
+        root = insert(root, value);
+    }
+
+    printf("\nInorder traversal after balancing: ");
+    inorder(root);
+
+    printf("\n");
+
+    return 0;
+}
